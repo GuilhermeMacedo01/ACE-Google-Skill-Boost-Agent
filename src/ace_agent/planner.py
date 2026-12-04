@@ -18,7 +18,9 @@ class PlannedStep:
 
 
 def resolve(command: str, creds: Credentials) -> str:
-    command = PROJECT_ASSIGN_RE.sub(lambda m: f'{m.group(1)}"{creds.project_id}"', command)
+    command = PROJECT_ASSIGN_RE.sub(
+        lambda m: f'{m.group(1)}"{creds.project_id}"', command
+    )
     return KNOWN_STALE_RE.sub(creds.project_id, command)
 
 

@@ -21,7 +21,9 @@ class Credentials:
         return text
 
 
-def load_credentials(project_id: str | None = None, interactive: bool = False) -> Credentials:
+def load_credentials(
+    project_id: str | None = None, interactive: bool = False
+) -> Credentials:
     project_id = project_id or os.environ.get("LAB_PROJECT_ID", "")
     username = os.environ.get("LAB_USERNAME", "")
     password = os.environ.get("LAB_PASSWORD", "")

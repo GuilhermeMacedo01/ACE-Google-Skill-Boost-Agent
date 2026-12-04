@@ -2,10 +2,50 @@ import re
 import shlex
 
 ALLOWED_BINARIES = {
-    "gcloud", "gsutil", "bq", "kubectl", "terraform", "curl", "npm", "node", "mkdir", "cd",
-    "export", "echo", "cat", "sleep", "gke-gcloud-auth-plugin", "unzip", "zip", "cp", "mv",
-    "touch", "ls", "sed", "jq", "git", "ssh", "for", "do", "done", "if", "then", "fi", "while",
-    "until", "else", "elif", "set", "source", "test", "[", "[[", "true", "false", "printf", "sudo",
+    "gcloud",
+    "gsutil",
+    "bq",
+    "kubectl",
+    "terraform",
+    "curl",
+    "npm",
+    "node",
+    "mkdir",
+    "cd",
+    "export",
+    "echo",
+    "cat",
+    "sleep",
+    "gke-gcloud-auth-plugin",
+    "unzip",
+    "zip",
+    "cp",
+    "mv",
+    "touch",
+    "ls",
+    "sed",
+    "jq",
+    "git",
+    "ssh",
+    "for",
+    "do",
+    "done",
+    "if",
+    "then",
+    "fi",
+    "while",
+    "until",
+    "else",
+    "elif",
+    "set",
+    "source",
+    "test",
+    "[",
+    "[[",
+    "true",
+    "false",
+    "printf",
+    "sudo",
 }
 BLOCKED_PATTERNS = [
     re.compile(r"\bgcloud\s+projects\s+(delete|create)\b"),
@@ -23,7 +63,9 @@ class GuardViolation(Exception):
 def check_command(command: str, project_id: str) -> None:
     for pattern in BLOCKED_PATTERNS:
         if pattern.search(command):
-            raise GuardViolation(f"Comando bloqueado ({pattern.pattern}): {command.splitlines()[0]}")
+            raise GuardViolation(
+                f"Comando bloqueado ({pattern.pattern}): {command.splitlines()[0]}"
+            )
     for match in re.finditer(r"--project[= ]\s*([\w.-]+)", command):
         value = match.group(1)
         if value != project_id and not value.startswith("$"):

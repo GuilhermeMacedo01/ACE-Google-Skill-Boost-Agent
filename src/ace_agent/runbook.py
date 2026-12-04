@@ -26,9 +26,15 @@ def list_runbooks(directory: Path = RUNBOOKS_DIR) -> list[Path]:
 
 
 def find_runbook(challenge: str, directory: Path = RUNBOOKS_DIR) -> Path:
-    matches = [p for p in list_runbooks(directory) if p.name.upper().startswith(challenge.upper())]
+    matches = [
+        p
+        for p in list_runbooks(directory)
+        if p.name.upper().startswith(challenge.upper())
+    ]
     if len(matches) != 1:
-        raise LookupError(f"Runbook para {challenge!r}: {len(matches)} correspondências em {directory}")
+        raise LookupError(
+            f"Runbook para {challenge!r}: {len(matches)} correspondências em {directory}"
+        )
     return matches[0]
 
 
